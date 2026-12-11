@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College FAQ Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .chatbox {
+            background: white;
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+        }
+
+        button {
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #answer {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chatbox">
+    <h2>College FAQ Chatbot</h2>
+
+    <input type="text" id="question"
+           placeholder="Ask your question...">
+
+    <button onclick="askQuestion()">Send</button>
+
+    <p id="answer"></p>
+</div>
+
+<script>
+async function askQuestion() {
+
+    let question = document.getElementById("question").value;
+
+    let response = await fetch("/ask", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({question: question})
+    });
+
+    let data = await response.json();
+
+    document.getElementById("answer").innerText = data.answer;
+}
+</script>
+
+</body>
+</html>
